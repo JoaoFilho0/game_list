@@ -1,0 +1,75 @@
+{
+  "jogos": [
+    {
+      "id": "1",
+      "nome": "DOOM 2016",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": true
+    },
+    {
+      "id": "RhEgNRPJ3nE",
+      "nome": "DOOM Eternal",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": false
+    },
+    {
+      "id": "A2HhYe9V4is",
+      "nome": "God of War 2018",
+      "nota": 9,
+      "plataforma": "PC",
+      "finalizado": true
+    },
+    {
+      "id": "dloCNmHnOK8",
+      "nome": "Metro 2033",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": true
+    },
+    {
+      "id": "riefcxLRCho",
+      "nome": "Metro Last Light",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": true
+    },
+    {
+      "id": "V4mcm_ltqm8",
+      "nome": "Metro Exodus",
+      "nota": 8,
+      "plataforma": "PC",
+      "finalizado": false
+    },
+    {
+      "id": "HTiHGcEjzZg",
+      "nome": "Warspear Online",
+      "nota": 5,
+      "plataforma": "PC",
+      "finalizado": false
+    },
+    {
+      "id": "kmsH8koxh7I",
+      "nome": "Pragmata",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": false
+    },
+    {
+      "id": "Et8vdOSpNF0",
+      "nome": "Resident Evil Requiem",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": true
+    },
+    {
+      "id": "oLsZL6ysn50",
+      "nome": "Elden Ring",
+      "nota": 10,
+      "plataforma": "PC",
+      "finalizado": true
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

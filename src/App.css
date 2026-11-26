@@ -184,6 +184,10 @@ button:hover {
   color: #f87171;
 }
 
+.mensagem-erro {
+  color: #f87171;
+}
+
 .cadastro-form select {
   appearance: none;
   padding: 12px;

@@ -5,7 +5,6 @@ function Cadastro({ adicionarJogo, jogos }) {
   const [nota, setNota] = useState("");
   const [plataforma, setPlataforma] = useState("PC");
   const [finalizado, setFinalizado] = useState(false);
-
   const [erro, setErro] = useState("");
 
   function adicionar(e) {

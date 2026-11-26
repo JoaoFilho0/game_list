@@ -1,6 +1,6 @@
 import GameCard from "../components/GameCard";
 
-function Home({ jogos }) {
+function Home({ jogos, erro }) {
   return (
     <div>
       <h1>Minha Game List</h1>
@@ -8,7 +8,7 @@ function Home({ jogos }) {
       <h2>Jogos cadastrados</h2>
 
       {jogos.length === 0 ? (
-        <p>Nenhum jogo cadastrado ainda.</p>
+        erro ? <p className="mensagem-erro">{erro}</p> : <p>Nenhum jogo cadastrado ainda.</p>
       ) : (
         <div className="games-list">
           {jogos.map((jogo) => (
