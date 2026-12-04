@@ -1,17 +1,17 @@
 import { useState } from "react";
 
-function Cadastro({ adicionarJogo, jogos }) {
+function Cadastro({ adicionarJogo, excluirJogo, marcarComoFinalizado, jogos, erro }) {
   const [nomeJogo, setNomeJogo] = useState("");
   const [nota, setNota] = useState("");
   const [plataforma, setPlataforma] = useState("PC");
   const [finalizado, setFinalizado] = useState(false);
-  const [erro, setErro] = useState("");
+  const [erroForm, setErroForm] = useState("");
 
   function adicionar(e) {
     e.preventDefault();
 
     if (nomeJogo.trim() === "" || nota === "" || Number(nota) <= 0) {
-      setErro("Preencha o nome e informe uma nota maior que zero.");
+      setErroForm("Preencha o nome e informe uma nota maior que zero.");
       return;
     }
 
@@ -82,22 +82,34 @@ function Cadastro({ adicionarJogo, jogos }) {
           </label>
         </div>
 
-        {erro && <p className="mensagem-erro">{erro}</p>}
+        {erroForm && <p className="mensagem-erro">{erroForm}</p>}
 
         <button type="submit">Adicionar jogo</button>
       </form>
 
       <div className="cadastro-lista">
         <h2>Jogos cadastrados</h2>
-
+        {erro && <p className="mensagem-erro">{erro}</p>}
+        
         {jogos.length === 0 ? (
-          <p>Nenhum jogo cadastrado.</p>
+          !erro && <p>Nenhum jogo cadastrado.</p>
         ) : (
           <ul>
             {jogos.map((jogo) => (
               <li key={jogo.id}>
-                {jogo.nome} - Nota: {jogo.nota} -{" "}
-                {jogo.finalizado ? "Já joguei" : "Ainda não joguei"}
+                <div>
+                  <p>
+                    {jogo.nome} - Nota: {jogo.nota} -{" "}
+                    {jogo.finalizado ? "Já joguei" : "Ainda não joguei"}
+                  </p>
+                </div>
+
+                <div className="acoes">
+                  <button onClick={() => marcarComoFinalizado(jogo)}>
+                    {jogo.finalizado ? "Desmarcar" : "Já Zerei"}
+                  </button>
+                  <button className="excluir" onClick={() => excluirJogo(jogo.id)}>Excluir</button>
+                </div>
               </li>
             ))}
           </ul>

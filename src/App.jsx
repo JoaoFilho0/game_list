@@ -17,11 +17,19 @@ function App() {
     JogoService.salvar(novoJogo, jogos, setJogos)
   }
 
+  function excluirJogo(id) {
+    JogoService.excluir(id, setJogos, jogos, setErro);
+  }
+
+  function marcarComoFinalizado(jogoSelecionado) {
+    const alterado = { ...jogoSelecionado, finalizado: !jogoSelecionado.finalizado };
+
+    JogoService.atualizarStatus(alterado, setJogos, jogos, setErro);
+  }
+
   useEffect(() => {
     JogoService.listar(setJogos, setErro)
   }, []);
-
-  console.log(jogos)
 
   return (
     <BrowserRouter>
@@ -33,7 +41,13 @@ function App() {
 
           <Route
             path="/cadastro"
-            element={<Cadastro adicionarJogo={adicionarJogo} jogos={jogos} />}
+            element={<Cadastro
+              adicionarJogo={adicionarJogo}
+              excluirJogo={excluirJogo}
+              marcarComoFinalizado={marcarComoFinalizado}
+              jogos={jogos}
+              erro={erro}
+            />}
           />
 
           <Route path="/sobre" element={<Sobre />} />
