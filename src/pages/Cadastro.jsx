@@ -1,11 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function Cadastro({ adicionarJogo, excluirJogo, marcarComoFinalizado, jogos, erro }) {
+function Cadastro({ servico }) {
+  const [jogos, setJogos] = useState([]);
+  const [erro, setErro] = useState("");
   const [nomeJogo, setNomeJogo] = useState("");
   const [nota, setNota] = useState("");
   const [plataforma, setPlataforma] = useState("PC");
   const [finalizado, setFinalizado] = useState(false);
   const [erroForm, setErroForm] = useState("");
+
+  useEffect(() => {
+    servico.listar()
+      .then((dados) => setJogos(dados))
+      .catch(() => setErro("A API não respondeu. O json-server está ligado?"));
+  }, [servico]);
 
   function adicionar(e) {
     e.preventDefault();
@@ -23,13 +31,29 @@ function Cadastro({ adicionarJogo, excluirJogo, marcarComoFinalizado, jogos, err
       finalizado: finalizado,
     };
 
-    adicionarJogo(novoJogo);
+    servico.criar(novoJogo)
+      .then((salvo) => setJogos([...jogos, salvo]))
+      .catch(() => setErro("A API não respondeu. O json-server está ligado?"));
 
     setNomeJogo("");
     setNota("");
     setPlataforma("PC");
     setFinalizado(false);
-    setErro("");
+    setErroForm("");
+  }
+
+  function excluirJogo(id) {
+    servico.excluir(id)
+      .then(() => setJogos(jogos.filter((item) => item.id !== id)))
+      .catch(() => setErro("A API não respondeu. O json-server está ligado?"));
+  }
+
+  function marcarComoFinalizado(jogoSelecionado) {
+    const alterado = { ...jogoSelecionado, finalizado: !jogoSelecionado.finalizado };
+
+    servico.atualizar(alterado)
+      .then((salvo) => setJogos(jogos.map((item) => (item.id === salvo.id ? salvo : item))))
+      .catch(() => setErro("A API não respondeu. O json-server está ligado?"));
   }
 
   return (

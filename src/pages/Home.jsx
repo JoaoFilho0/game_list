@@ -1,6 +1,16 @@
+import { useState, useEffect } from "react";
 import GameCard from "../components/GameCard";
 
-function Home({ jogos, erro }) {
+function Home({ servico }) {
+  const [jogos, setJogos] = useState([]);
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    servico.listar()
+      .then((dados) => setJogos(dados))
+      .catch(() => setErro("A API não respondeu. O json-server está ligado?"));
+  }, [servico]);
+
   return (
     <div>
       <h1>Minha Game List</h1>
